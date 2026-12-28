@@ -66,7 +66,7 @@
   /* ---------- tabs ---------- */
   .tabs{
     position:sticky;top:0;z-index:30;
-    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
+    display:grid;grid-template-columns:1fr 1.3fr 1fr 1fr;gap:6px;
     margin:0 -16px;padding:10px 16px calc(10px);
     padding-top:calc(10px + env(safe-area-inset-top));
     background:rgba(17,27,48,.92);
@@ -75,10 +75,10 @@
   }
   .tab{
     appearance:none;-webkit-appearance:none;
-    min-height:54px;padding:8px 6px;border-radius:14px;
+    min-height:54px;padding:6px 2px;border-radius:14px;
     border:1.5px solid var(--line);
     background:var(--card);color:var(--text);
-    font-family:inherit;font-size:16px;font-weight:700;letter-spacing:-.01em;
+    font-family:inherit;font-size:14px;font-weight:700;letter-spacing:-.02em;line-height:1.25;
     cursor:pointer;white-space:nowrap;
     transition:background .15s ease,color .15s ease,border-color .15s ease,transform .1s ease;
   }
@@ -88,7 +88,7 @@
     color:var(--gold-ink);border-color:transparent;
     box-shadow:0 4px 14px rgba(197,155,56,.28);
   }
-  .tab:focus-visible,.card:focus-visible,.hero:focus-visible,.btn:focus-visible,summary:focus-visible{
+  .tab:focus-visible,.chip:focus-visible,.card:focus-visible,.hero:focus-visible,.btn:focus-visible,summary:focus-visible{
     outline:3px solid var(--gold-l);outline-offset:2px;
   }
 
@@ -171,6 +171,106 @@
   .fold p{margin:12px 0 0;font-size:15.5px;line-height:1.65;color:var(--muted)}
   .note{font-size:14px;color:var(--faint);line-height:1.55;margin:10px 0 0}
 
+  /* channel status board (Onward Desk) */
+  .board{
+    margin-bottom:16px;padding:18px 16px 13px;
+    background:linear-gradient(160deg,#22375C 0%,#182946 100%);
+    border:1px solid var(--line);border-radius:22px;
+    box-shadow:0 8px 24px rgba(0,0,0,.24);
+  }
+  .board-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 4px 12px}
+  .board-title{
+    margin:0;font-size:18px;font-weight:800;letter-spacing:-.01em;color:var(--gold-pale);
+    display:flex;align-items:center;gap:9px;
+  }
+  .board-title::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(197,155,56,.22)}
+  .board-badge{
+    flex:none;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--gold-l);
+    border:1px solid var(--line);border-radius:999px;padding:3px 11px;white-space:nowrap;
+  }
+  .board-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .tile{
+    position:relative;display:flex;flex-direction:column;gap:3px;min-width:0;
+    padding:15px 14px 13px;border-radius:16px;
+    background:var(--navy-deep);border:1px solid rgba(227,194,113,.22);overflow:hidden;
+  }
+  .tile::before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,var(--gold-l),var(--gold));opacity:.9}
+  .tile-name{font-size:14.5px;font-weight:700;letter-spacing:-.01em;line-height:1.35;color:var(--text)}
+  .tile-num{display:flex;align-items:baseline;gap:3px;font-size:36px;font-weight:800;letter-spacing:-.04em;line-height:1.15;color:var(--gold-pale)}
+  .tile-num small{font-size:16px;font-weight:700;letter-spacing:0;color:var(--gold-l)}
+  .tile-sub{font-size:13.5px;font-weight:600;line-height:1.4;color:var(--muted)}
+  .board-note{margin:11px 4px 1px;font-size:12.5px;line-height:1.5;color:var(--faint)}
+
+  /* 2027 calendar */
+  .cal-head{
+    background:linear-gradient(160deg,#22375C 0%,#182946 100%);
+    border:1px solid var(--line);border-radius:22px;padding:18px 18px 16px;
+    box-shadow:0 8px 24px rgba(0,0,0,.24);
+  }
+  .cal-headline{display:flex;align-items:center;gap:14px}
+  .cal-year{
+    flex:none;display:flex;align-items:center;justify-content:center;
+    min-width:76px;height:58px;padding:0 10px;border-radius:16px;
+    background:linear-gradient(135deg,var(--gold-l),var(--gold));
+    color:var(--gold-ink);font-size:26px;font-weight:800;letter-spacing:-.02em;
+  }
+  .cal-h{margin:0;font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.3;color:var(--gold-pale)}
+  .cal-sub{margin:3px 0 0;font-size:14px;line-height:1.45;color:var(--muted)}
+  .cal-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:14px}
+  .legend-t{font-size:13.5px;color:var(--muted);margin-right:6px}
+  .cal-badge{
+    display:inline-flex;align-items:center;justify-content:center;flex:none;
+    min-width:36px;height:26px;padding:0 8px;border-radius:8px;
+    font-size:12.5px;font-weight:800;letter-spacing:.04em;line-height:1;
+  }
+  .cal-badge.kr{background:rgba(122,184,245,.16);color:#B5D8FB;border:1px solid rgba(122,184,245,.45)}
+  .cal-badge.th{background:rgba(227,194,113,.16);color:var(--gold-pale);border:1px solid rgba(227,194,113,.5)}
+  .cal-badge.season{background:rgba(143,211,168,.14);color:#A9E3BE;border:1px solid rgba(143,211,168,.4);letter-spacing:0}
+  .cal-chips{
+    display:flex;gap:8px;margin:14px -16px 4px;padding:2px 16px 6px;
+    overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+  }
+  .cal-chips::-webkit-scrollbar{display:none}
+  .chip{
+    appearance:none;-webkit-appearance:none;flex:none;
+    min-height:52px;padding:0 18px;border-radius:999px;
+    border:1.5px solid var(--line);background:var(--card);color:var(--text);
+    font-family:inherit;font-size:16px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;
+    cursor:pointer;transition:background .15s ease,color .15s ease,border-color .15s ease;
+  }
+  .chip.is-on{background:linear-gradient(135deg,var(--gold-l),var(--gold));color:var(--gold-ink);border-color:transparent;box-shadow:0 4px 12px rgba(197,155,56,.25)}
+  .cal-months{display:block}
+  .cal-month{margin-top:26px}
+  .cal-month[hidden]{display:none}
+  .cal-mhead{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:0 2px 8px}
+  .cal-mnum{font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--gold-l)}
+  .cal-mtheme{font-size:15px;font-weight:700;letter-spacing:-.01em;color:var(--text)}
+  .cal-season{
+    display:flex;align-items:flex-start;gap:9px;margin:0 0 12px;padding:11px 14px;
+    border-radius:14px;background:rgba(143,211,168,.1);border:1px solid rgba(143,211,168,.28);
+    font-size:14.5px;font-weight:600;line-height:1.5;color:#CDEBD8;
+  }
+  .cal-season::before{content:"시즌";flex:none;margin-top:1px;font-size:12px;font-weight:800;letter-spacing:.04em;color:#A9E3BE;border:1px solid rgba(143,211,168,.4);border-radius:7px;padding:1px 6px}
+  .cal-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+  .cal-card{
+    display:flex;align-items:flex-start;gap:12px;
+    background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:16px;
+    padding:14px 15px;
+  }
+  .cal-card .cal-badge{margin-top:3px}
+  .cal-body{min-width:0;flex:1}
+  .cal-line{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+  .cal-title{font-size:18px;font-weight:700;letter-spacing:-.02em;line-height:1.35;color:var(--text)}
+  .cal-tag{font-size:12.5px;font-weight:700;line-height:1;padding:4px 8px;border-radius:999px;background:rgba(227,194,113,.14);color:var(--gold-l);border:1px solid rgba(227,194,113,.3);white-space:nowrap}
+  .cal-tag.warn{background:rgba(255,138,108,.14);color:#FFB7A3;border-color:rgba(255,138,108,.4)}
+  .cal-meta{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin-top:4px;font-size:14.5px;font-weight:700;line-height:1.4;color:var(--gold-l)}
+  .cal-where{font-weight:600;color:var(--muted)}
+  .cal-status{font-size:12.5px;font-weight:700;color:var(--faint)}
+  .cal-status.est,.cal-status.tba{color:#E9B878}
+  .cal-desc{margin:5px 0 0;font-size:14.5px;line-height:1.55;color:var(--muted)}
+  .cal-none{margin:10px 0 0;padding:12px 15px;border-radius:14px;border:1px dashed var(--line);font-size:14.5px;color:var(--faint)}
+  .cal-note{margin:22px 2px 0;font-size:12.5px;line-height:1.6;color:var(--faint)}
+
   /* buttons */
   .btn{
     appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;
@@ -207,12 +307,30 @@
   }
   footer p{margin:2px 0}
 
+  @media (max-width:374px){
+    .tab{font-size:12.5px}
+    .tabs{gap:5px}
+  }
+
   @media (min-width:720px){
     .app{padding:0 24px 48px}
     .top{padding-top:34px}
     .top h1{font-size:28px}
-    .tabs{margin:0 -24px;padding-left:24px;padding-right:24px}
+    .tabs{margin:0 -24px;padding-left:24px;padding-right:24px;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+    .tab{font-size:16.5px;padding:6px 6px}
     .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .board{padding:22px 22px 15px}
+    .board-title{font-size:20px}
+    .board-grid{gap:12px}
+    .tile{padding:18px 18px 16px}
+    .tile-name{font-size:15.5px}
+    .tile-num{font-size:42px}
+    .tile-sub{font-size:14.5px}
+    .cal-h{font-size:24px}
+    .cal-year{min-width:88px;height:64px;font-size:29px}
+    .cal-chips{margin:16px -24px 4px;padding:2px 24px 6px}
+    .cal-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+    .cal-card{padding:16px 17px}
     .hero{min-height:128px;padding:26px 26px}
     .hero-title{font-size:27px}
     .panel{padding-top:26px}
@@ -233,6 +351,7 @@
   <nav class="tabs" role="tablist" aria-label="메뉴">
     <button class="tab is-on" id="tab-golfrich" role="tab" aria-selected="true" aria-controls="panel-golfrich" data-tab="golfrich">골프리치</button>
     <button class="tab" id="tab-onward" role="tab" aria-selected="false" aria-controls="panel-onward" data-tab="onward" tabindex="-1">Onward Desk</button>
+    <button class="tab" id="tab-cal" role="tab" aria-selected="false" aria-controls="panel-cal" data-tab="cal" tabindex="-1">2027 달력</button>
     <button class="tab" id="tab-memo" role="tab" aria-selected="false" aria-controls="panel-memo" data-tab="memo" tabindex="-1">메모·설치</button>
   </nav>
 
@@ -314,6 +433,37 @@
 
     <!-- ============ Onward Desk ============ -->
     <section class="panel" id="panel-onward" role="tabpanel" aria-labelledby="tab-onward" hidden>
+      <!-- 채널 현황판: 공개 상품 개수만 표시 (금액·장부 숫자 없음) -->
+      <div class="board" role="group" aria-label="Onward Desk 채널 현황판">
+        <div class="board-head">
+          <h2 class="board-title">채널 현황판</h2>
+          <span class="board-badge">공개 상품 수</span>
+        </div>
+        <div class="board-grid">
+          <div class="tile">
+            <span class="tile-name">크티</span>
+            <span class="tile-num">18<small>종</small></span>
+            <span class="tile-sub">판매 중</span>
+          </div>
+          <div class="tile">
+            <span class="tile-name">Gumroad</span>
+            <span class="tile-num">22<small>종</small></span>
+            <span class="tile-sub">공개</span>
+          </div>
+          <div class="tile">
+            <span class="tile-name">크몽</span>
+            <span class="tile-num">4<small>건</small></span>
+            <span class="tile-sub">판매 중 · 심사 2건</span>
+          </div>
+          <div class="tile">
+            <span class="tile-name">고유 디지털 상품</span>
+            <span class="tile-num">26<small>종</small></span>
+            <span class="tile-sub">제휴 채널 2곳</span>
+          </div>
+        </div>
+        <p class="board-note">기준: 2026-12-28 (공개 상품 수 기준)</p>
+      </div>
+
       <a class="hero hero-onward" href="https://sites.google.com/view/onwarddesk/홈" target="_blank" rel="noopener">
         <span class="hero-kicker">관계사 · ONWARD DESK</span>
         <span class="hero-title">Onward Desk 홈페이지</span>
@@ -370,6 +520,44 @@
           <span class="card-go" aria-hidden="true">›</span>
         </a>
       </div>
+    </section>
+
+    <!-- ============ 2027 달력 ============ -->
+    <section class="panel" id="panel-cal" role="tabpanel" aria-labelledby="tab-cal" hidden>
+      <div class="cal-head">
+        <div class="cal-headline">
+          <span class="cal-year" aria-hidden="true">2027</span>
+          <div>
+            <h2 class="cal-h">한·태 행사 달력</h2>
+            <p class="cal-sub">한국·태국 공휴일·명절·주요 축제와 골프 시즌 포인트</p>
+          </div>
+        </div>
+        <div class="cal-legend" aria-label="배지 안내">
+          <span class="cal-badge kr">KR</span><span class="legend-t">한국</span>
+          <span class="cal-badge th">TH</span><span class="legend-t">태국</span>
+          <span class="cal-badge season">시즌</span><span class="legend-t">골프 시즌 포인트</span>
+        </div>
+      </div>
+
+      <div class="cal-chips" id="calChips" role="group" aria-label="월별 필터">
+        <button type="button" class="chip is-on" data-month="all" aria-pressed="true">전체</button>
+        <button type="button" class="chip" data-month="1" aria-pressed="false">1월</button>
+        <button type="button" class="chip" data-month="2" aria-pressed="false">2월</button>
+        <button type="button" class="chip" data-month="3" aria-pressed="false">3월</button>
+        <button type="button" class="chip" data-month="4" aria-pressed="false">4월</button>
+        <button type="button" class="chip" data-month="5" aria-pressed="false">5월</button>
+        <button type="button" class="chip" data-month="6" aria-pressed="false">6월</button>
+        <button type="button" class="chip" data-month="7" aria-pressed="false">7월</button>
+        <button type="button" class="chip" data-month="8" aria-pressed="false">8월</button>
+        <button type="button" class="chip" data-month="9" aria-pressed="false">9월</button>
+        <button type="button" class="chip" data-month="10" aria-pressed="false">10월</button>
+        <button type="button" class="chip" data-month="11" aria-pressed="false">11월</button>
+        <button type="button" class="chip" data-month="12" aria-pressed="false">12월</button>
+      </div>
+
+      <div class="cal-months" id="calMonths"></div>
+
+      <p class="cal-note">기준일 2026-12-24 확인. 태국 공휴일은 방콕은행 공고 기준이며, 태국 정부 공휴일 목록은 추후 발표됩니다. ‘예정’·‘미발표’ 일정은 바뀔 수 있습니다.</p>
     </section>
 
     <!-- ============ 메모 · 설치 ============ -->
@@ -439,6 +627,7 @@
   var panels = {
     golfrich: document.getElementById('panel-golfrich'),
     onward: document.getElementById('panel-onward'),
+    cal: document.getElementById('panel-cal'),
     memo: document.getElementById('panel-memo')
   };
   var tabBtns = {};
@@ -543,6 +732,164 @@
     };
     updateSw().then(clearCaches).then(done, done);
   });
+
+  /* ---------- 2027 한·태 행사 달력 (공개 정보만: 공휴일·명절·축제·시즌) ---------- */
+  var CAL_STATUS = { ok: '확정', est: '예정', tba: '미발표' };
+  var CAL = [
+    { m: 1, theme: '태국 건기 한복판 · 한국 신정 연휴와 겨울 축제', season: '건기 한복판 — 이동과 골프에 가장 좋은 시기. 새해 공덕·가족 모임이 이어진다.', events: [
+      ['th', '1/1 (금)', '신정', '공휴일', 'ok', '태국 전국', '은행·관공서 휴무. 새해 첫날 사원에서 탁발·공덕 쌓기(땀분)로 한 해를 시작하는 가정이 많다.'],
+      ['th', '1/8~17', '아유타야 세계유산 축제', '축제', 'ok', '아유타야', '고도 유적을 야간 조명·라이트앤사운드로 여는 10일간의 축제. 태국 전통 의상 체험과 복고 시장.'],
+      ['th', '1/15~17', '보상 우산 축제', '축제', 'ok', '치앙마이', '우산마을 보상의 수공 우산·지비 퍼레이드와 등불 거리.'],
+      ['th', '1/30~2/10', '팍남포 중국신년 축제', '축제', 'ok', '나콘사완', '태국 최대 화교 신년 행사. 2/6 춘제에는 방콕 야오와랏과 전국 화교 마을이 붉은 등으로 물든다.'],
+      ['kr', '1/1 (금)', '신정', '공휴일', 'ok', '한국 전국', '1/1~1/3 3일 연휴. 설날(2/7) 전 마지막 대형 연휴.'],
+      ['kr', '1/9~31', '화천 산천어축제', '축제', 'ok', '강원도 화천', '화천천 일원. CNN이 꼽은 겨울 7대 불가사의, 얼음낚시·맨손잡기.'],
+      ['kr', '1/30~2/9', '태백산 눈축제', '축제', 'ok', '강원도 태백', '태백산국립공원. 대형 눈조각과 설 연휴까지 이어지는 운영.'],
+      ['kr', '~1/31', '서울 빛초롱축제', '축제', 'ok', '서울 청계천·광화문', '2026-12-11~2027-1-31. 청계천·광화문 일대의 등불 축제.']
+    ] },
+    { m: 2, theme: '설 연휴 4일과 태국 마카부차', season: '건기 성수기 — 맑고 습도가 낮아 라운딩하기 좋다.', events: [
+      ['th', '2/5~7 (예상)', '치앙마이 꽃축제', '축제', 'tba', '치앙마이', '매년 2월 첫 주말경. 수안부악핫 공원 꽃 수레 퍼레이드.'],
+      ['th', '2/6 (토)', '중국 신년(춘제)', '명절', 'ok', '방콕·전국 화교', '염소의 해. 야오와랏 거리 행렬·사자춤. 태국 공휴일은 아니고 남부 국경 일부 주만 쉽다.'],
+      ['th', '2/12~21', '롭부리 나라이왕 축제', '축제', 'ok', '롭부리', '나라이 왕궁 야간 라이트쇼와 시대 의상 행렬.'],
+      ['th', '2/21 (일)·22 (월)', '마카부차', '공휴일 · 금주일', 'ok', '태국 전국', '음력 3월 보름. 촛불 예불(위엔티엔)과 계율. 금주일(주류 판매 금지)이고 22일은 대체공휴일.'],
+      ['kr', '2/6~9', '설 연휴 (설날 2/7)', '공휴일 · 명절', 'ok', '한국 전국', '6일(토)~8일(월) 3일 연휴, 설날은 7일(일), 9일(화) 대체공휴일. 연차 3일(10~12일)이면 2/6~14 9일.'],
+      ['kr', '2/21 (일)', '정월대보름', '세시', 'ok', '한국 전국', '음력 1월 15일. 오곡밥·부럼 깨기·달집태우기·쥐불놀이. 공휴일은 아니다.'],
+      ['kr', '1/29~2/9', '대관령 눈꽃축제', '축제', 'est', '강원도 평창', '대관령 송천. 눈조각과 눈터널.']
+    ] },
+    { m: 3, theme: '한국은 봄꽃 시작, 태국은 건기의 끝', season: '건기 끝자락 — 낮 기온이 오르고 4월 송크란 준비가 시작된다.', events: [
+      ['th', '3/5~7', 'MotoGP 태국 그랑프리', '축제', 'ok', '부리람 창 인터내셔널 서킷', '이 기간 방콕·파타야 숙소 가격이 오른다.'],
+      ['th', '3/13', '국가 코끼리의 날', '기념일', 'est', '태국 전국', '코끼리 보호 행사와 공연.'],
+      ['kr', '3/1 (월)', '삼일절', '공휴일 · 국경일', 'ok', '한국 전국', '2/27~3/1 3일 연휴.'],
+      ['kr', '3/8~13', '제주 들불축제', '축제', 'est', '제주도 제주', '애월 새별오름. 달집태우기·디지털 불.'],
+      ['kr', '3/26~4/4', '진해 군항제', '축제', 'est', '경상도 창원 진해', '36만 그루 왕벚나무, 여좌천·경화역. 개화에 따라 일정 변동.']
+    ] },
+    { m: 4, theme: '송크란 4/13~15 — 태국 최대 명절이자 물축제', season: '더운 시즌 — 송크란 연휴(4/13~15)에는 차량·식당이 붐빈다.', none: '이 달은 한국 법정 공휴일이 없습니다.', events: [
+      ['th', '4/6 (화)', '짜끄리 왕조 기념일', '공휴일', 'ok', '태국 전국', '라마 1세 즉위 기념일. 은행·관공서 휴무.'],
+      ['th', '4/10~13', '씨암 송크란 뮤직 페스티벌', '축제', 'ok', '방콕', 'EDM과 물싸움을 결합한 축제.'],
+      ['th', '4/13~15 (화~목)', '송크란', '공휴일 · 명절', 'ok', '태국 전국', '태국 설. 불상 목욕(송남파), 모래탑 쌓기, 물 나누기와 물싸움. 사원·가정·거리가 모두 명절 분위기.'],
+      ['th', '4/16~20경', '완라이 (촌부리·파타야)', '지역 풍습', 'est', '촌부리(시라차·파타야)', '송크란 뒤 동부 해안만 따로 보내는 날. 방샌 16~17, 시라차 17~18, 나클루아 18, 파타야 19, 방사레이 20이 관례.'],
+      ['th', '4/19~21', '시라차 꽁카우(음식 나눔) 행사', '지역 풍습', 'est', '시라차', '음식을 한데 모아 조상·귀신께 올리고 마을의 평안을 비는 전통. 36개 행렬이 시내를 돈다.'],
+      ['kr', '4월 초경', '여의도 봄꽃축제', '축제', 'tba', '서울 여의서로', '벚꽃길 1.7km가 차 없는 거리로 바뀐다.'],
+      ['kr', '4월 초경', '경주 벚꽃축제', '축제', 'tba', '경주 대릉원·보문호', '대릉원 돌담길과 보문호 벚꽃.'],
+      ['kr', '4월 초~5월 초경', '태안 세계 튤립꽃박람회', '축제', 'tba', '충청도 태안', '마검포 꽃밭 튤립.']
+    ] },
+    { m: 5, theme: '황금연휴와 부처님오신날, 태국은 위사카부차', season: '우기 시작(5~10월) — 오후 소나기가 잦아진다.', events: [
+      ['th', '5/1 (토)·3 (월)', '노동절·대체공휴일', '공휴일', 'ok', '태국 전국', '은행·민간 휴무(관공서는 별도). 5/1~4 4일 연휴.'],
+      ['th', '5/4 (화)', '대관식 기념일', '공휴일', 'ok', '태국 전국', '왓차라롱꼰 국왕 대관식 기념일.'],
+      ['th', '5/20 (목)', '위사카부차', '공휴일 · 금주일', 'ok', '태국 전국', '부처님 탄생·성도·열반을 하루에 기리는 최대 불교 명절. 연등·탁발·계율, 금주일.'],
+      ['kr', '5/1 (토)·3 (월)', '노동절·대체공휴일', '공휴일', 'ok', '한국 전국', '5/1~3 3일 연휴.'],
+      ['kr', '5/5 (수)', '어린이날', '공휴일', 'ok', '한국 전국', '연차 3일(5/4·6·7)이면 5/1~9 9일.'],
+      ['kr', '5/13 (목)', '부처님오신날', '공휴일', 'ok', '한국 전국', '음력 4월 8일. 사찰 연등·봉축 법요식. 5/8 토요일에는 서울 연등행렬.'],
+      ['kr', '5/8~9', '연등회 연등행렬', '축제', 'est', '서울 종로', '5/8(토) 연등행렬 예정. 유네스코 인류무형유산.'],
+      ['kr', '5월 초경', '담양 대나무축제', '축제', 'tba', '전라도 담양', '죽녹원 대숲.'],
+      ['kr', '5월 중순경', '서울 장미축제', '축제', 'tba', '서울 중랑천', '중랑천 장미터널.']
+    ] },
+    { m: 6, theme: '태국 우기 한복판, 한국은 단오와 현충일', season: '우기 한복판 — 오후 소나기를 피해 오전 라운딩 위주로.', events: [
+      ['th', '6/3 (목)', '수티다 왕비 탄신', '공휴일', 'ok', '태국 전국', '공휴일. 왕실 행사.'],
+      ['th', '6/5 (토)', '방콕 프라이드 퍼레이드', '축제', 'est', '방콕 실롬로드', '2027 퍼레이드 6/5 발표(전체 일정 미발표).'],
+      ['th', '6~10월', '우기의 일상', '풍습', 'ok', '태국 전국', '오후 한두 시간 소나기가 쏟아진다. 우산·방수 가방을 챙기고 라운딩은 오전 위주로 잡는다.'],
+      ['kr', '6/6 (일)', '현충일', '공휴일', 'ok', '한국 전국', '공휴일(대체공휴일 없음). 6/5~6 주말.'],
+      ['kr', '6/5~12', '강릉단오제', '축제', 'est', '강원도 강릉 남대천', '단오(6/9) 전후, 유네스코 인류무형문화유산.']
+    ] },
+    { m: 7, theme: '태국 까오판사(우안거)와 한국 장마·여름방학', season: '우기 — 오후 소나기, 태국 공휴일·금주일이 많은 달.', events: [
+      ['th', '7/4~6', '피따콘 유령축제', '축제', 'ok', '르이 단사이', '2027년 4~6일로 발표(유령 행렬 7/4). 가면과 색동 옷 행렬.'],
+      ['th', '7/18 (일)', '아산하부차', '공휴일 · 금주일', 'ok', '태국 전국', '부처님이 다섯 제자에게 첫 설법한 날. 금주일.'],
+      ['th', '7/19 (월)', '까오판사(우안거 시작)', '금주일', 'est', '태국 전국', '아산하의 대체공휴일(은행 확정)이자 우안거 첫날. 정부 공휴일 목록은 아직 미발표.'],
+      ['th', '7/28 (수)', '국왕 탄신', '공휴일', 'ok', '태국 전국', '왓차라롱꼰 국왕 탄신일.'],
+      ['kr', '7/17 (토)·19 (월)', '제헌절·대체공휴일', '공휴일 · 국경일', 'ok', '한국 전국', '7/17~19 3일 연휴.'],
+      ['kr', '7/24~8/8', '보령 머드축제', '축제', 'est', '충청도 보령 대천해수욕장', '주최 계획 기간.']
+    ] },
+    { m: 8, theme: '태국 어머니의 날, 한국 광복절 연휴', season: '우기 — 어머니의 날(8/12)과 한국 광복절 연휴.', events: [
+      ['th', '8/12 (목)', '시리낏 왕태후 탄신·어머니의 날', '공휴일', 'ok', '태국 전국', '파란 옷을 입고 재스민 화환(말리)을 어머니께 바친다. 금주일은 아니다.'],
+      ['th', '8~9월', '포또르(Hungry Ghost) 축제', '축제', 'tba', '푸껫', '음력 7월 보름 전후. 조상과 떠도는 영혼에게 음식을 올리는 중국계 의례.'],
+      ['kr', '8/15 (일)·16 (월)', '광복절·대체공휴일', '공휴일 · 국경일', 'ok', '한국 전국', '8/14~16 3일 연휴.'],
+      ['kr', '8월 초경', '부산 바다축제', '축제', 'tba', '부산 해운대·광안리·다대포', '여름 해변 축제.'],
+      ['kr', '8월 말~9월 초경', '무주 반딧불축제', '축제', 'tba', '전라도 무주 남대천', '반딧불이 야간 생태 축제.']
+    ] },
+    { m: 9, theme: '추석 연휴 3일, 태국은 우기 끝자락과 채식 축제 전야', season: '우기 끝자락 — 빗줄기가 줄고 10월 성수기를 준비하는 달.', events: [
+      ['th', '9/15 (수)', '삿 두언십(음력 10월 보름)', '불교', 'est', '태국 전국', '사원 예불과 공양, 지역별 민속 행사.'],
+      ['th', '9/30~10/8 (예상)', '푸껫 채식 축제(구황제)', '축제', 'est', '푸껫', '음력 9월 1~9일. 아홉 황제신 행렬과 채식.'],
+      ['kr', '9/14~16 (화~목)', '추석 연휴 (추석 9/15)', '공휴일 · 명절', 'ok', '한국 전국', '차례·송편·성묘·별초. 연차 2일(13·17일)이면 9/11~19 9일.'],
+      ['kr', '9/25~10/3', '백제문화제', '축제', 'est', '충청도 공주·부여', '백제 역사 재현과 유등.'],
+      ['kr', '9월 말~10월 초경', '안동 국제탈춤페스티벌', '축제', 'tba', '경북 안동 하회마을·탈춤공원', '탈춤 공연과 체험.']
+    ] },
+    { m: 10, theme: '한국은 축제의 달, 태국은 성수기 시작', season: '성수기 시작 — 10월 하순부터 선선해진다.', events: [
+      ['th', '10/13 (수)', '국왕 푸미폰 추모일', '공휴일', 'ok', '태국 전국', '은행·관공서 휴무.'],
+      ['th', '10/14 (목 예상)', '촌부리 버팔로 레이싱', '지역 행사', 'est', '촌부리', '논일을 마친 물소에게 감사하는 경주. 옥판사 전날, 촌부리 주청 앞. 시라차에서 차로 30~40분.'],
+      ['th', '10/15 (금)', '옥판사', '금주일', 'est', '태국 전국', '우안거 종료. 사원 예불·공양, 금주일. 은행 휴일은 아님.'],
+      ['th', '10/16 (토)', '딱밧테워', '불교', 'est', '태국 전국', '천상에서 내려온 부처를 맞이하는 날. 사원 계단 행렬과 공양.'],
+      ['th', '10/23 (토)·25 (월)', '출라롱콘의 날', '공휴일', 'ok', '태국 전국', '라마 5세 기념. 10/23~25 3일 연휴.'],
+      ['kr', '10/3 (일)·4 (월)', '개천절·대체공휴일', '공휴일 · 국경일', 'ok', '한국 전국', '10/2~4 3일 연휴.'],
+      ['kr', '10/9 (토)·11 (월)', '한글날·대체공휴일', '공휴일 · 국경일', 'ok', '한국 전국', '10/9~11 3일 연휴.'],
+      ['kr', '10/6~15', '부산 국제영화제(BIFF)', '축제', 'est', '부산 해운대·센텀', '영화제 기간 해운대 숙소 가격 상승.'],
+      ['kr', '10/8~10', '수원 화성문화제', '축제', 'est', '경기도 수원 화성행궁', '정조대왕 능행차 재현.']
+    ] },
+    { m: 11, theme: '태국 성수기 개막 — 로이끄라통', season: '성수기 개막 — 로이끄라통(11/13)과 선선한 날씨.', none: '이 달은 한국 법정 공휴일이 없습니다.', events: [
+      ['th', '11/13 (토)·14 (일)', '로이끄라통', '명절', 'est', '태국 전국', '음력 12월 보름 저녁(13일)에 크라통을 강·바다에 띄워 불운을 흘려보내고 소원을 빈다. 일부 달력은 14일로 표기. 공휴일은 아님.'],
+      ['th', '11월 중순', '수린 코끼리 축제', '축제', 'tba', '수린', '코끼리 행렬과 대식 퍼포먼스. 셋째 주말경.'],
+      ['th', '11월 말 (26~27 예상)', '파타야 국제 불꽃축제', '축제', 'est', '파타야 비치', '2일간 불꽃. 2027년은 11월 말 예상(미발표).'],
+      ['kr', '11월 초 (6일 예상)', '부산 불꽃축제', '축제', 'tba', '부산 광안리 해수욕장', '광안대교 불꽃쇼. 광안리 숙소는 몇 달 전 마감.'],
+      ['kr', '11/26~12/31', '부산 크리스마스트리 문화축제', '축제', 'est', '부산 영화의전당', '대형 트리와 빛 거리.']
+    ] },
+    { m: 12, theme: '연말 성수기 — 한국 성탄 연휴, 태국 국경일과 카운트다운', season: '최대 성수기 — 연말·신정 시즌.', events: [
+      ['th', '12/2~6', '원더프룻 페스티벌', '축제', 'ok', '파타야 인근(시암 컨트리 클럽)', '음악·아트·웰니스 축제.'],
+      ['th', '12/5 (일)·6 (월)', '국왕 푸미폰 탄신·아버지의 날·국가의 날', '공휴일', 'ok', '태국 전국', '노란 옷과 촛불 행사. 12/4~6 3일 연휴.'],
+      ['th', '12/10 (금)', '헌법의 날', '공휴일', 'ok', '태국 전국', '1932년 첫 헌법 기념. 12/10~12 3일 연휴.'],
+      ['th', '12/10~12', 'Tomorrowland Thailand', '축제', 'ok', '파타야 위즈덤 밸리', '2회째.'],
+      ['th', '12/31 (금)', '연말(새해 전야)', '공휴일', 'ok', '태국 전국', '방콕·파타야 카운트다운 불꽃. 12/31~1/2 3일 연휴.'],
+      ['kr', '12/25 (토)·27 (월)', '성탄절·대체공휴일', '공휴일', 'ok', '한국 전국', '12/25~27 3일 연휴.'],
+      ['kr', '12월~1월', '서울 빛초롱축제', '축제', 'tba', '서울 청계천·광화문', '겨울 등불 축제.'],
+      ['kr', '11월 말~1월', '해운대 빛축제', '축제', 'tba', '부산 해운대해수욕장', '백사장 빛 조각과 미디어아트.']
+    ] }
+  ];
+
+  function calEsc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  var calMonthsEl = document.getElementById('calMonths');
+  if (calMonthsEl) {
+    var calHtml = '';
+    CAL.forEach(function (mo) {
+      calHtml += '<section class="cal-month" data-month="' + mo.m + '" aria-label="2027년 ' + mo.m + '월">';
+      calHtml += '<h3 class="cal-mhead"><span class="cal-mnum">' + mo.m + '월</span><span class="cal-mtheme">' + calEsc(mo.theme) + '</span></h3>';
+      calHtml += '<div class="cal-season">' + calEsc(mo.season) + '</div>';
+      calHtml += '<ul class="cal-list">';
+      mo.events.forEach(function (e) {
+        var isTH = e[0] === 'th';
+        var tag = e[3] ? '<span class="cal-tag' + (e[3].indexOf('금주일') >= 0 ? ' warn' : '') + '">' + calEsc(e[3]) + '</span>' : '';
+        calHtml += '<li class="cal-card">' +
+          '<span class="cal-badge ' + (isTH ? 'th' : 'kr') + '">' + (isTH ? 'TH' : 'KR') + '</span>' +
+          '<div class="cal-body">' +
+            '<div class="cal-line"><span class="cal-title">' + calEsc(e[2]) + '</span>' + tag + '</div>' +
+            '<div class="cal-meta"><span>' + calEsc(e[1]) + '</span><span class="cal-where">' + calEsc(e[5]) + '</span><span class="cal-status ' + e[4] + '">' + CAL_STATUS[e[4]] + '</span></div>' +
+            '<p class="cal-desc">' + calEsc(e[6]) + '</p>' +
+          '</div>' +
+        '</li>';
+      });
+      calHtml += '</ul>';
+      if (mo.none) calHtml += '<p class="cal-none">' + calEsc(mo.none) + '</p>';
+      calHtml += '</section>';
+    });
+    calMonthsEl.innerHTML = calHtml;
+
+    var chipBtns = Array.prototype.slice.call(document.querySelectorAll('#calChips .chip'));
+    var calSections = Array.prototype.slice.call(calMonthsEl.querySelectorAll('.cal-month'));
+    chipBtns.forEach(function (c) {
+      c.addEventListener('click', function () {
+        var m = c.getAttribute('data-month');
+        chipBtns.forEach(function (x) {
+          var on = x === c;
+          x.classList.toggle('is-on', on);
+          x.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        calSections.forEach(function (s) {
+          s.hidden = (m !== 'all' && s.getAttribute('data-month') !== m);
+        });
+        window.scrollTo(0, 0);
+      });
+    });
+  }
 
   /* ---------- 서비스 워커 등록 (오프라인 캐시) ---------- */
   if ('serviceWorker' in navigator) {
