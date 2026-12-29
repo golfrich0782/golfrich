@@ -275,6 +275,12 @@
   .safety-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;margin-top:clamp(24px,2.8vw,36px);padding-top:clamp(20px,2.4vw,28px);border-top:1px solid var(--line-l)}
   .safety-foot p{margin:0;font-size:13px;line-height:1.65;color:#6A655B;max-width:620px}
 
+  /* ---------- flight guide ---------- */
+  .s-card p a{color:var(--gold-ink);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(148,116,42,.45);padding-bottom:2px;transition:color .2s ease,border-color .2s ease}
+  .s-card p a:hover{color:var(--t-dark);border-color:var(--t-dark)}
+  #flight-guide .h2 em{font-style:normal;color:var(--gold-ink)}
+  .fg-tag{display:inline-flex;align-items:center;margin:18px 0 clamp(22px,2.4vw,32px);padding:6px 14px;border:1px solid var(--line-l);border-radius:999px;font-size:12.5px;font-weight:600;letter-spacing:.02em;color:#6A655B}
+
   /* ---------- package ---------- */
   .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.5vw,32px);margin-top:clamp(38px,4.5vw,60px)}
   .price-card{
@@ -519,7 +525,7 @@
         <article class="s-card">
           <div class="s-num">04</div>
           <h3>항공 불포함·항공 포함, 나눠서 안내</h3>
-          <p>항공 불포함 기준과 항공 포함 참고(출발 시점·환율 변동)를 구분해 투명하게 안내합니다.</p>
+          <p>항공 불포함 기준과 항공 포함 참고(출발 시점·환율 변동)를 구분해 투명하게 안내합니다. <a href="#flight-guide">항공권 준비 가이드 보기 →</a></p>
         </article>
         <article class="s-card">
           <div class="s-num">05</div>
@@ -531,6 +537,57 @@
       <div class="safety-foot">
         <p>※ 포함·불포함 항목, 취소·환불 조건, 입금 계좌 예금주는 계약 전에 서면으로 확인하실 수 있습니다.</p>
         <a class="btn dark" href="http://pf.kakao.com/_mxdqkX/chat" target="_blank" rel="noopener">카톡으로 조건 먼저 받기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FLIGHT GUIDE (항공권 준비 가이드) ================= -->
+  <section class="section light" id="flight-guide" aria-label="항공권 준비 가이드">
+    <div class="wrap">
+      <p class="eyebrow">Flight Guide — 항공권 준비 가이드</p>
+      <h2 class="h2">항공권, <em>이렇게</em> 준비하시면 됩니다.</h2>
+      <p class="lead">항공권 값은 날마다 달라서 저희는 한 금액으로 못 박지 않습니다. 대신 늘 쓰는 직항 두 편과, 공항에서 헤매지 않는 준비 순서를 알려 드립니다.</p>
+      <p class="fg-tag">참고 가이드 · 출발 시점 총액 확인</p>
+
+      <div class="safety-declare">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M3 13h14m0 0-4-4m4 4-4 4" stroke="#C9A24B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 5.5c2.6 2.0 4 4.6 4 7.5s-1.4 5.5-4 7.5" stroke="#C9A24B" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <p>항공권은 직접 끊으시고, 공항에서 만나는 일은 저희가 합니다.
+          <span>권장 항공편 도착 후 1시간 안에 만나시면, 시라차 호텔까지 모셔다 드립니다.</span>
+        </p>
+      </div>
+
+      <div class="safety-grid">
+        <article class="s-card wide">
+          <div class="s-num">01</div>
+          <h3>낮에 오시는 편 — 타이항공 TG659</h3>
+          <p>인천 09:35 → 방콕 13:25 · 직항 · 5시간 50분. 도착하고 바로 시라차로 갑니다. 오후에 호텔에서 쉬었다가 다음 날 아침 라운딩(골프 한 판)에 딱 좋습니다.</p>
+        </article>
+        <article class="s-card wide">
+          <div class="s-num">02</div>
+          <h3>퇴근 후 오시는 편 — 대한항공 KE651</h3>
+          <p>인천 18:05 → 방콕 21:45 · 직항 · 5시간 40분. 하루 일 마치고 저녁에 출발합니다. 도착이 늦으니 다음 날 라운딩은 오후로 잡아 드립니다.</p>
+        </article>
+        <article class="s-card">
+          <div class="s-num">03</div>
+          <h3>공항에서 만나는 시간</h3>
+          <p>권장 항공편 도착 후 1시간 안에 수완나품 공항 도착층에서 저희 담당자를 만나 주세요. 도착이 늦어질 것 같으면 미리 연락 주세요.</p>
+        </article>
+        <article class="s-card">
+          <div class="s-num">04</div>
+          <h3>골프백은 '총액'으로 비교하세요</h3>
+          <p>표에 보이는 값만 보고 끊었다가 공항에서 골프백 요금을 더 내는 분들이 있습니다. 항공사마다 골프백을 무료로 쳐 주는 기준이 다릅니다. 결제 화면에서 '골프백까지 넣은 마지막 금액'을 꼭 확인하세요.</p>
+          <p style="margin-top:10px;font-size:13px;color:#8A857B">표 값이 왕복·세금 포함인지 · 위탁수하물 무게와 개수 · 골프백 포함 여부 · 환불·변경 규정</p>
+        </article>
+        <article class="s-card">
+          <div class="s-num">05</div>
+          <h3>출발 전 세 가지</h3>
+          <p>① 여권은 돌아오시는 날까지 6개월 이상 남아 있어야 합니다. ② 영문 이름은 여권과 띄어쓰기까지 똑같이. ③ 4월 송크란 시즌은 최소 3개월 전에 끊으시는 게 좋습니다.</p>
+        </article>
+      </div>
+
+      <div class="safety-foot">
+        <p>※ 위 항공편과 시간은 조회일 기준 참고 가이드입니다. 운항 일정과 요금은 날짜에 따라 달라지니, 예약 화면에서 출발 시점의 총액을 꼭 확인해 주세요. 항공권 가격은 수시로 변동하여 이 페이지에 금액을 적지 않습니다.</p>
+        <a class="btn dark" href="http://pf.kakao.com/_mxdqkX/chat" target="_blank" rel="noopener">권장 항공편·체크리스트 카톡으로 받기</a>
       </div>
     </div>
   </section>
