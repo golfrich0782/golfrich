@@ -1,0 +1,14 @@
+# 골프리치 홈페이지 배포 메모
+
+- 작업 폴더: `work/golfrich/gh-pages-deploy/` (원격 `https://github.com/golfrich0782/golfrich.git`)
+- **GitHub Pages 소스 브랜치는 `gh-pages`(legacy)이다.** `main`은 소스 보관용.
+- 배포하려면 두 곳 모두 push:
+  ```
+  git push origin main
+  git push origin main:gh-pages
+  ```
+- 라이브: https://golfrich0782.github.io/golfrich/ · 통합 앱 `/hub/`
+- 2026-12-29 `9e780b6` 회원 추천 식당(수라상) 섹션 추가 — 회원 무료 추천, 제휴 할인 협의 중.
+  - 검수 스크린샷: `work/golfrich/gh-pages-live-qa/local-*.png`
+- 2026-12-29 `e1be8cf` 「안심 예약」(#safety) 섹션 추가 — 신뢰 장치 5가지, 히어로·패키지 영역 선언 한 줄. 라이브 `built e1be8cf` 확인.
+  - 검수 스크린샷: `work/golfrich/gh-pages-qa-safety-2026-12-29/`
