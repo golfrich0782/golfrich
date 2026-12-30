@@ -274,7 +274,28 @@
   .pick-copy-btn{cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
   .pick-copy-btn.is-copied{border-color:var(--gold);color:var(--gold-l);background:rgba(201,162,75,.14)}
   .tag.tag-gold{border-color:rgba(201,162,75,.62);color:var(--gold-pale);background:rgba(201,162,75,.12)}
-  @media (max-width:640px){.pick-actions .btn{flex:1 1 auto}}
+  .pick-intro{margin:0 0 clamp(30px,3.6vw,48px)}
+  .pick-intro .h2 em{font-style:normal;color:var(--gold-l)}
+  .pick-intro .lead{max-width:720px}
+  .pick-kicker{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 22px}
+  .pick-kicker .eyebrow{margin:0}
+  .pick-cat{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.05em;color:var(--gold-pale);background:rgba(201,162,75,.14);border:1px solid rgba(201,162,75,.5);white-space:nowrap}
+  .pick-cat::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold)}
+  .pick-filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 clamp(38px,4.5vw,60px)}
+  .pick-chip{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 16px;border:1px solid var(--line-d);border-radius:999px;background:rgba(255,255,255,.03);color:rgba(245,241,230,.72);font:inherit;font-size:13.5px;font-weight:600;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:border-color .2s ease,color .2s ease,background .2s ease}
+  .pick-chip:hover{border-color:var(--gold);color:var(--gold-l)}
+  .pick-chip.is-active{border-color:var(--gold);background:rgba(201,162,75,.18);color:var(--gold-pale)}
+  .pick-chip:focus-visible{outline:2px solid var(--gold-l);outline-offset:2px}
+  .pick-item.is-first{margin-top:0;padding-top:0;border-top:0}
+  .pick-item[hidden]{display:none}
+  .pick-empty{margin:0;padding:clamp(30px,3.4vw,44px) 20px;border:1px dashed var(--line-d);border-radius:8px;text-align:center;font-size:14.5px;font-weight:500;line-height:1.7;color:rgba(245,241,230,.55)}
+  .pick-empty[hidden]{display:none}
+  @media (max-width:640px){
+    .pick-actions .btn{flex:1 1 auto}
+    .pick-filter{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 0 clamp(34px,8vw,48px);padding-bottom:2px}
+    .pick-filter::-webkit-scrollbar{display:none}
+    .pick-chip{flex:0 0 auto}
+  }
 
   /* ---------- stay ---------- */
   .stay-head{display:grid;grid-template-columns:1.05fr .95fr;gap:32px 48px;align-items:end}
@@ -826,13 +847,40 @@
     </div>
   </section>
 
-  <!-- ================= LOCAL PICK (회원 추천 식당) ================= -->
-  <section class="section ink2" id="local" aria-label="회원 추천 식당">
+  <!-- ================= LOCAL PICK (사장님 추천 · 시라차 로컬 가이드) ================= -->
+  <section class="section ink2" id="local" aria-label="사장님 추천 시라차 로컬 가이드">
     <div class="wrap">
-      <div class="pick-item">
+      <div class="pick-intro">
+        <p class="eyebrow">Owner Pick — Local Guide</p>
+        <h2 class="h2">사장님이 추천하는,<br><em>시라차 로컬</em>.</h2>
+        <p class="lead">시라차에서 골프리치 대표님이 직접 확인한 로컬 업소를 카테고리별로 모았습니다. 회원 추천 식당(제휴 업체)과 대표님이 직접 다녀와 추천하는 업소를 함께 담았습니다. 아래 카테고리를 눌러 원하는 곳을 찾아보세요.</p>
+      </div>
+
+      <div class="pick-filter" role="group" aria-label="카테고리 선택">
+        <button type="button" class="pick-chip is-active" data-filter="전체" aria-pressed="true">전체</button>
+        <button type="button" class="pick-chip" data-filter="한식" aria-pressed="false">한식</button>
+        <button type="button" class="pick-chip" data-filter="태국식당" aria-pressed="false">태국식당</button>
+        <button type="button" class="pick-chip" data-filter="해산물" aria-pressed="false">해산물</button>
+        <button type="button" class="pick-chip" data-filter="술집" aria-pressed="false">술집</button>
+        <button type="button" class="pick-chip" data-filter="야시장" aria-pressed="false">야시장</button>
+        <button type="button" class="pick-chip" data-filter="행사" aria-pressed="false">행사</button>
+        <button type="button" class="pick-chip" data-filter="마사지" aria-pressed="false">마사지</button>
+        <button type="button" class="pick-chip" data-filter="사우나" aria-pressed="false">사우나</button>
+        <button type="button" class="pick-chip" data-filter="쇼핑몰" aria-pressed="false">쇼핑몰</button>
+        <button type="button" class="pick-chip" data-filter="백화점" aria-pressed="false">백화점</button>
+        <button type="button" class="pick-chip" data-filter="마트" aria-pressed="false">마트</button>
+        <button type="button" class="pick-chip" data-filter="시장" aria-pressed="false">시장</button>
+        <button type="button" class="pick-chip" data-filter="카페" aria-pressed="false">카페</button>
+        <button type="button" class="pick-chip" data-filter="관광명소" aria-pressed="false">관광명소</button>
+      </div>
+
+      <div class="pick-item" data-cats="한식">
         <div class="pick-grid">
           <div class="pick-copy">
-            <p class="eyebrow">Member Pick — Surasang</p>
+            <div class="pick-kicker">
+              <p class="eyebrow">Member Pick — Surasang</p>
+              <span class="pick-cat">한식</span>
+            </div>
             <h2 class="h2">회원께만,<br><em>시라차 한식당</em> 추천.</h2>
             <p class="lead">골프리치 홈페이지에 멤버십으로 가입하신 분께 시라차의 식당을 무료로 추천해 드립니다. 첫 번째는 센트럴 시라차 백화점 안의 유일한 한식당, 수라상입니다. 골프리치 제휴 업체로 회원께 소개해 드립니다.</p>
             <ul class="tags">
@@ -872,10 +920,13 @@
         </dl>
       </div>
 
-      <div class="pick-item">
+      <div class="pick-item" data-cats="한식 술집">
         <div class="pick-grid">
           <div class="pick-copy">
-            <p class="eyebrow">Owner Pick — 1988 Pocha</p>
+            <div class="pick-kicker">
+              <p class="eyebrow">Owner Pick — 1988 Pocha</p>
+              <span class="pick-cat">한식 · 술집</span>
+            </div>
             <h2 class="h2">사장님이 추천하는,<br><em>1988 포차</em>.</h2>
             <p class="lead">골프리치 대표님이 직접 추천하는 시라차 한식 포차입니다. 시라차 나콘 소이 5 골목 안, 한국인 사장님이 운영하는 가게로 삼겹살·김치찌개·닭한마리 칼국수 같은 한식 메뉴를 선보입니다. 매일 낮 12시부터 자정까지 영업합니다.</p>
             <ul class="tags">
@@ -913,7 +964,100 @@
         </dl>
       </div>
 
-      <p class="pick-note">※ 회원 추천은 홈페이지 멤버십 가입 고객께 무료로 드립니다. 수라상은 골프리치 제휴 업체이며, 1988 포차는 대표님이 추천하는 한식 업소입니다.</p>
+      <div class="pick-item" data-cats="술집 야시장">
+        <div class="pick-grid">
+          <div class="pick-copy">
+            <div class="pick-kicker">
+              <p class="eyebrow">Owner Pick — T kitchen T</p>
+              <span class="pick-cat">술집 · 야시장</span>
+            </div>
+            <h2 class="h2">야시장 곁,<br><em>T kitchen T</em>.</h2>
+            <p class="lead">대표님이 직접 다녀와 추천하는 시라차 야시장 근처의 로컬 맥주집입니다. Singha·Leo·Chang 생맥주 한 잔 100밧과 태국식 안주, 야키소바·까르보나라 같은 식사 메뉴를 저녁 6시부터 새벽 1시까지 팝니다. 평일 저녁 9시 전에는 맥주 3병에 259밧 해피아워가 있습니다. 구글 평점 5.0(리뷰 3개).</p>
+            <ul class="tags">
+              <li class="tag">로컬 맥주집</li>
+              <li class="tag">해피아워</li>
+              <li class="tag">시라차 야시장 근처</li>
+              <li class="tag tag-gold">사장님 추천 업소</li>
+            </ul>
+            <div class="pick-actions">
+              <a class="btn gold" href="https://maps.app.goo.gl/kZ7PFLq2CWtA284M7" target="_blank" rel="noopener">지도 보기 →</a>
+              <button type="button" class="btn ghost pick-copy-btn" data-copy-name="[시라차 야시장 추천] T kitchen T" data-copy-url="https://maps.app.goo.gl/kZ7PFLq2CWtA284M7" data-label="링크 복사" data-done-label="복사됨!" aria-label="T kitchen T 이름과 구글 지도 링크 복사">링크 복사</button>
+            </div>
+          </div>
+          <figure class="pick-photo">
+            <img src="assets/t-kitchen-t.jpg" alt="T kitchen T 시라차 메뉴판 표지 — Open 6pm - 1am" loading="lazy">
+          </figure>
+        </div>
+
+        <dl class="stay-facts pick-facts">
+          <div class="fact">
+            <dt>Where</dt>
+            <dd>Sriracha Nakorn 1 Rd<span>5W8H+PJ7 Si Racha · 시라차 야시장 근처</span></dd>
+          </div>
+          <div class="fact">
+            <dt>Hours</dt>
+            <dd>18:00 – 01:00<span>메뉴판 기준 · 구글 지도 18:30~01:30 · 전화 092-966-1596</span></dd>
+          </div>
+          <div class="fact">
+            <dt>Menu</dt>
+            <dd>생맥주 100밧 · 야키소바 150밧<span>까르보나라 150밧 · 솜땀 60~70밧 · 튀김 안주 60~100밧 · THB 기준</span></dd>
+          </div>
+          <div class="fact">
+            <dt>Happy Hour</dt>
+            <dd>평일 21시 전, 맥주 3병 259밧<span>Singha · Leo · Chang</span></dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="pick-item" data-cats="마사지 사우나">
+        <div class="pick-grid">
+          <div class="pick-copy">
+            <div class="pick-kicker">
+              <p class="eyebrow">Owner Pick — Linda Massage</p>
+              <span class="pick-cat">마사지 · 사우나</span>
+            </div>
+            <h2 class="h2">시라차 현지,<br><em>린다 마사지</em>.</h2>
+            <p class="lead">대표님이 직접 다녀와 추천하는 시라차 한복판의 타이마사지숍입니다. 1층은 발 마사지, 2층은 단체 타이 마사지, 3층은 허브 스팀과 바디 스크럽으로 나뉘어 있습니다. 깨끗한 리클라이너 좌석과 조용한 분위기가 장점입니다.</p>
+            <ul class="tags">
+              <li class="tag">타이 마사지</li>
+              <li class="tag">발 마사지</li>
+              <li class="tag">허브 스팀 · 스크럽</li>
+              <li class="tag">시라차 · 3층</li>
+              <li class="tag tag-gold">사장님 추천 업소</li>
+            </ul>
+            <div class="pick-actions">
+              <a class="btn gold" href="https://maps.app.goo.gl/qiXHt1GRE38o3QyFA" target="_blank" rel="noopener">지도 보기 →</a>
+              <button type="button" class="btn ghost pick-copy-btn" data-copy-name="[시라차 현지 추천] LINDA MASSAGE (นวดเพื่อสุขภาพ Linda massage)" data-copy-url="https://maps.app.goo.gl/qiXHt1GRE38o3QyFA" data-label="링크 복사" data-done-label="복사됨!" aria-label="린다 마사지 이름과 구글 지도 링크 복사">링크 복사</button>
+            </div>
+          </div>
+          <figure class="pick-photo">
+            <img src="assets/linda-massage.jpg" alt="린다 마사지(LINDA MASSAGE) 1층 리클라이너 좌석 실내" loading="lazy">
+          </figure>
+        </div>
+
+        <dl class="stay-facts pick-facts">
+          <div class="fact">
+            <dt>Where</dt>
+            <dd>87 Si Racha<span>Si Racha, Chonburi 20110 · 시라차 야시장 근처</span></dd>
+          </div>
+          <div class="fact">
+            <dt>Hours</dt>
+            <dd>10:30 – 23:00<span>목요일 휴무 · 전화 +66 83-018-7527 (지도 +66 63 730 6194)</span></dd>
+          </div>
+          <div class="fact">
+            <dt>Floors</dt>
+            <dd>1F 발 · 2F 타이 · 3F 사우나<span>3층 허브 스팀(면역·이완) · 바디 스크럽</span></dd>
+          </div>
+          <div class="fact">
+            <dt>Rating</dt>
+            <dd>구글 4.9<span>리뷰 195개 · GoWabi 4.8</span></dd>
+          </div>
+        </dl>
+      </div>
+
+      <p class="pick-empty" hidden>해당 카테고리 업소를 준비 중입니다.</p>
+
+      <p class="pick-note">※ 회원 추천은 홈페이지 멤버십 가입 고객께 무료로 드립니다. 수라상은 골프리치 제휴 업체이며, 1988 포차·T kitchen T·린다 마사지는 대표님이 직접 다녀와 추천하는 순수 추천 업소(리베이트 없음)입니다.</p>
     </div>
   </section>
 
@@ -1110,7 +1254,7 @@
         <a href="https://sites.google.com/view/onwarddesk/홈" target="_blank" rel="noopener">관계사 Onward Desk</a>
         <a href="https://docs.google.com/forms/d/e/1FAIpQLSdvPeVzrqeOaWJ8CH2WmYWoO7NixvFI7U86OxSS5xnojHYFww/viewform" target="_blank" rel="noopener">견적 문의</a>
         <a href="https://docs.google.com/forms/d/e/1FAIpQLSc7RuCpHUtlXCTPsXAcm5rutqnSeY-0rBuXLvj5pTlZeuykzQ/viewform" target="_blank" rel="noopener">멤버십 가입</a>
-        <a href="#local">회원 추천 식당</a>
+        <a href="#local">사장님 추천 로컬</a>
         <a href="tel:1551-0782">1551-0782</a>
       </div>
     </div>
@@ -1139,6 +1283,36 @@
     }
     window.addEventListener('scroll', onScroll, {passive:true});
     onScroll();
+  })();
+
+  (function(){
+    var chips = document.querySelectorAll('#local .pick-chip');
+    var items = document.querySelectorAll('#local .pick-item');
+    var empty = document.querySelector('#local .pick-empty');
+    if (!chips.length || !items.length) return;
+    function apply(cat){
+      var shown = 0;
+      items.forEach(function(item){
+        var cats = (item.getAttribute('data-cats') || '').split(/\s+/);
+        var on = (cat === '전체') || cats.indexOf(cat) !== -1;
+        item.hidden = !on;
+        item.classList.remove('is-first');
+        if (on){
+          if (shown === 0) item.classList.add('is-first');
+          shown++;
+        }
+      });
+      if (empty) empty.hidden = shown !== 0;
+      chips.forEach(function(chip){
+        var on = chip.getAttribute('data-filter') === cat;
+        chip.classList.toggle('is-active', on);
+        chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+    chips.forEach(function(chip){
+      chip.addEventListener('click', function(){ apply(chip.getAttribute('data-filter')); });
+    });
+    apply('전체');
   })();
 
   (function(){
