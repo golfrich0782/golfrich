@@ -268,6 +268,13 @@
   .pick-facts .fact dd{color:var(--t-light)}
   .pick-facts .fact dd span{color:rgba(245,241,230,.55)}
   .pick-note{margin:26px 0 0;font-size:13px;line-height:1.65;color:rgba(245,241,230,.5)}
+  .pick-item + .pick-item{margin-top:clamp(64px,7vw,104px);padding-top:clamp(56px,6vw,88px);border-top:1px solid var(--line-d)}
+  .pick-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+  .pick-actions .btn{height:50px;padding:0 22px;font-size:14.5px}
+  .pick-copy-btn{cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
+  .pick-copy-btn.is-copied{border-color:var(--gold);color:var(--gold-l);background:rgba(201,162,75,.14)}
+  .tag.tag-gold{border-color:rgba(201,162,75,.62);color:var(--gold-pale);background:rgba(201,162,75,.12)}
+  @media (max-width:640px){.pick-actions .btn{flex:1 1 auto}}
 
   /* ---------- stay ---------- */
   .stay-head{display:grid;grid-template-columns:1.05fr .95fr;gap:32px 48px;align-items:end}
@@ -822,44 +829,91 @@
   <!-- ================= LOCAL PICK (회원 추천 식당) ================= -->
   <section class="section ink2" id="local" aria-label="회원 추천 식당">
     <div class="wrap">
-      <div class="pick-grid">
-        <div class="pick-copy">
-          <p class="eyebrow">Member Pick — Surasang</p>
-          <h2 class="h2">회원께만,<br><em>시라차 한식당</em> 추천.</h2>
-          <p class="lead">골프리치 홈페이지에 멤버십으로 가입하신 분께 시라차의 식당을 무료로 추천해 드립니다. 첫 번째는 센트럴 시라차 백화점 안의 유일한 한식당, 수라상입니다. 골프리치 제휴 업체로 회원께 소개해 드립니다.</p>
-          <ul class="tags">
-            <li class="tag">한식</li>
-            <li class="tag">센트럴 시라차 1층</li>
-            <li class="tag">회원 무료 추천</li>
-            <li class="tag">제휴 업체</li>
-          </ul>
-          <a class="btn gold" href="https://docs.google.com/forms/d/e/1FAIpQLSc7RuCpHUtlXCTPsXAcm5rutqnSeY-0rBuXLvj5pTlZeuykzQ/viewform" target="_blank" rel="noopener">멤버십 무료 가입 →</a>
+      <div class="pick-item">
+        <div class="pick-grid">
+          <div class="pick-copy">
+            <p class="eyebrow">Member Pick — Surasang</p>
+            <h2 class="h2">회원께만,<br><em>시라차 한식당</em> 추천.</h2>
+            <p class="lead">골프리치 홈페이지에 멤버십으로 가입하신 분께 시라차의 식당을 무료로 추천해 드립니다. 첫 번째는 센트럴 시라차 백화점 안의 유일한 한식당, 수라상입니다. 골프리치 제휴 업체로 회원께 소개해 드립니다.</p>
+            <ul class="tags">
+              <li class="tag">한식</li>
+              <li class="tag">센트럴 시라차 1층</li>
+              <li class="tag">회원 무료 추천</li>
+              <li class="tag">제휴 업체</li>
+            </ul>
+            <div class="pick-actions">
+              <a class="btn gold" href="https://docs.google.com/forms/d/e/1FAIpQLSc7RuCpHUtlXCTPsXAcm5rutqnSeY-0rBuXLvj5pTlZeuykzQ/viewform" target="_blank" rel="noopener">멤버십 무료 가입 →</a>
+              <a class="btn ghost" href="https://maps.google.com/?cid=2245896654456553609" target="_blank" rel="noopener">지도 보기 →</a>
+              <button type="button" class="btn ghost pick-copy-btn" data-copy-name="[시라차 한식 추천] 수라상 (SURASANG)" data-copy-url="https://maps.google.com/?cid=2245896654456553609" data-label="링크 복사" data-done-label="복사됨!" aria-label="수라상 이름과 구글 지도 링크 복사">링크 복사</button>
+            </div>
+          </div>
+          <figure class="pick-photo">
+            <img src="assets/surasang-menu.jpg" alt="수라상(SURASANG) 메뉴판 표지" loading="lazy">
+          </figure>
         </div>
-        <figure class="pick-photo">
-          <img src="assets/surasang-menu.jpg" alt="수라상(SURASANG) 메뉴판 표지" loading="lazy">
-        </figure>
+
+        <dl class="stay-facts pick-facts">
+          <div class="fact">
+            <dt>Where</dt>
+            <dd>센트럴 시라차 1층<span>백화점 안 · 코코이찌방야 옆</span></dd>
+          </div>
+          <div class="fact">
+            <dt>Hours</dt>
+            <dd>평일 10:30 – 21:00<span>토·일은 22:00까지</span></dd>
+          </div>
+          <div class="fact">
+            <dt>Menu</dt>
+            <dd>반상 세트 250~320밧<span>면류 150~270밧 · 반찬 5종 무료 리필</span></dd>
+          </div>
+          <div class="fact">
+            <dt>Rating</dt>
+            <dd>구글 4.7<span>한국인 사장님 직접 운영</span></dd>
+          </div>
+        </dl>
       </div>
 
-      <dl class="stay-facts pick-facts">
-        <div class="fact">
-          <dt>Where</dt>
-          <dd>센트럴 시라차 1층<span>백화점 안 · 코코이찌방야 옆</span></dd>
+      <div class="pick-item">
+        <div class="pick-grid">
+          <div class="pick-copy">
+            <p class="eyebrow">Owner Pick — 1988 Pocha</p>
+            <h2 class="h2">사장님이 추천하는,<br><em>1988 포차</em>.</h2>
+            <p class="lead">골프리치 대표님이 직접 추천하는 시라차 한식 포차입니다. 시라차 나콘 소이 5 골목 안, 한국인 사장님이 운영하는 가게로 삼겹살·김치찌개·닭한마리 칼국수 같은 한식 메뉴를 선보입니다. 매일 낮 12시부터 자정까지 영업합니다.</p>
+            <ul class="tags">
+              <li class="tag">한식·포차</li>
+              <li class="tag">시라차 나콘 소이5</li>
+              <li class="tag tag-gold">사장님 추천 업소</li>
+            </ul>
+            <div class="pick-actions">
+              <a class="btn gold" href="https://maps.google.com/?cid=1607394333225900967" target="_blank" rel="noopener">지도 보기 →</a>
+              <button type="button" class="btn ghost pick-copy-btn" data-copy-name="[시라차 한식 추천] 1988 포차" data-copy-url="https://maps.google.com/?cid=1607394333225900967" data-label="링크 복사" data-done-label="복사됨!" aria-label="1988 포차 이름과 구글 지도 링크 복사">링크 복사</button>
+            </div>
+          </div>
+          <figure class="pick-photo">
+            <img src="assets/pocha-1988.jpg" alt="1988 포차(KOREAN POCHA 1988) 시라차 외관" loading="lazy">
+          </figure>
         </div>
-        <div class="fact">
-          <dt>Hours</dt>
-          <dd>평일 10:30 – 21:00<span>토·일은 22:00까지</span></dd>
-        </div>
-        <div class="fact">
-          <dt>Menu</dt>
-          <dd>반상 세트 250~320밧<span>면류 150~270밧 · 반찬 5종 무료 리필</span></dd>
-        </div>
-        <div class="fact">
-          <dt>Rating</dt>
-          <dd>구글 4.7<span>한국인 사장님 직접 운영</span></dd>
-        </div>
-      </dl>
 
-      <p class="pick-note">※ 회원 추천은 홈페이지 멤버십 가입 고객께 무료로 드립니다. 수라상은 골프리치 제휴 업체입니다.</p>
+        <dl class="stay-facts pick-facts">
+          <div class="fact">
+            <dt>Where</dt>
+            <dd>Siracha Nakon Soi 5<span>1988 POCHA 5RD.SIRACHANAKON 5, Si Racha 20110</span></dd>
+          </div>
+          <div class="fact">
+            <dt>Hours</dt>
+            <dd>매일 12:00 – 24:00<span>전화 확인 +66 83-153-0690</span></dd>
+          </div>
+          <div class="fact">
+            <dt>Menu</dt>
+            <dd>삼겹살 300밧 · 김치찌개 250밧<span>닭한마리 칼국수·오삼불고기 등 · THB 기준</span></dd>
+          </div>
+          <div class="fact">
+            <dt>Rating</dt>
+            <dd>구글 4.7<span>한국인 사장님 직접 운영 · 한식·태국어 메뉴</span></dd>
+          </div>
+        </dl>
+      </div>
+
+      <p class="pick-note">※ 회원 추천은 홈페이지 멤버십 가입 고객께 무료로 드립니다. 수라상은 골프리치 제휴 업체이며, 1988 포차는 대표님이 추천하는 한식 업소입니다.</p>
     </div>
   </section>
 
@@ -1085,6 +1139,45 @@
     }
     window.addEventListener('scroll', onScroll, {passive:true});
     onScroll();
+  })();
+
+  (function(){
+    function copyFallback(text){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    document.querySelectorAll('.pick-copy-btn').forEach(function(btn){
+      var label = btn.getAttribute('data-label') || btn.textContent;
+      btn.addEventListener('click', function(){
+        var text = btn.getAttribute('data-copy-name') + '\n' + btn.getAttribute('data-copy-url');
+        function show(ok){
+          btn.textContent = ok ? (btn.getAttribute('data-done-label') || '복사됨!') : '복사 실패';
+          btn.classList.toggle('is-copied', ok);
+          if (btn._copyTimer) clearTimeout(btn._copyTimer);
+          btn._copyTimer = setTimeout(function(){
+            btn.textContent = label;
+            btn.classList.remove('is-copied');
+          }, 2000);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function(){ show(true); }, function(){ show(copyFallback(text)); });
+        } else {
+          show(copyFallback(text));
+        }
+      });
+    });
   })();
 </script>
 </body>
