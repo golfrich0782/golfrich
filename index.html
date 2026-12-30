@@ -263,6 +263,12 @@
   .pick-copy .h2 em{font-style:normal;color:var(--gold-l)}
   .pick-photo{margin:0;aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:#15151A}
   .pick-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+  .pick-media{display:flex;flex-direction:column;gap:10px;min-width:0}
+  .pick-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .pick-gallery figure{margin:0;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:#15151A;border:1px solid rgba(201,162,75,.42)}
+  .pick-gallery img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .35s ease}
+  .pick-gallery figure.is-wide img{object-fit:contain}
+  .pick-gallery figure:hover img{transform:scale(1.05)}
   .pick-facts{grid-template-columns:repeat(4,1fr);gap:24px 32px;margin:clamp(38px,4.5vw,60px) 0 0;padding-top:28px;border-top:1px solid var(--line-d)}
   .pick-facts .fact dt{color:var(--gold)}
   .pick-facts .fact dd{color:var(--t-light)}
@@ -460,6 +466,7 @@
     .s-card:last-child:nth-child(odd){grid-column:1/-1}
     .evening-grid,.pick-grid{grid-template-columns:1fr}
     .evening-photo,.pick-photo{aspect-ratio:16/11;order:-1}
+    .pick-media{order:-1}
     .inc-exc{grid-template-columns:1fr;gap:30px}
     .channels{grid-template-columns:repeat(2,1fr)}
   }
@@ -939,9 +946,16 @@
               <button type="button" class="btn ghost pick-copy-btn" data-copy-name="[시라차 한식 추천] 1988 포차" data-copy-url="https://maps.google.com/?cid=1607394333225900967" data-label="링크 복사" data-done-label="복사됨!" aria-label="1988 포차 이름과 구글 지도 링크 복사">링크 복사</button>
             </div>
           </div>
+          <div class="pick-media">
           <figure class="pick-photo">
             <img src="assets/pocha-1988.jpg" alt="1988 포차(KOREAN POCHA 1988) 시라차 외관" loading="lazy">
           </figure>
+        <div class="pick-gallery" aria-label="추가 사진">
+          <figure><img src="assets/pocha-menu.jpg" alt="1988 포차 한국식 메뉴판 표지 (KOREAN POCHA 1988)" loading="lazy"></figure>
+          <figure><img src="assets/pocha-food.jpg" alt="1988 포차 한식 반찬과 뚝배기 국" loading="lazy"></figure>
+          <figure><img src="assets/pocha-menu-2.jpg" alt="1988 포차 메뉴판 내지 — 국수·밥 메뉴" loading="lazy"></figure>
+        </div>
+          </div>
         </div>
 
         <dl class="stay-facts pick-facts">
@@ -984,9 +998,16 @@
               <button type="button" class="btn ghost pick-copy-btn" data-copy-name="[시라차 야시장 추천] T kitchen T" data-copy-url="https://maps.app.goo.gl/kZ7PFLq2CWtA284M7" data-label="링크 복사" data-done-label="복사됨!" aria-label="T kitchen T 이름과 구글 지도 링크 복사">링크 복사</button>
             </div>
           </div>
+          <div class="pick-media">
           <figure class="pick-photo">
             <img src="assets/t-kitchen-t.jpg" alt="T kitchen T 시라차 메뉴판 표지 — Open 6pm - 1am" loading="lazy">
           </figure>
+        <div class="pick-gallery" aria-label="추가 사진">
+          <figure><img src="assets/tkt-happyhour.jpg" alt="T kitchen T 해피아워 안내 — 평일 오후 9시 전 맥주 3병 259밧 (Singha·LEO·Chang)" loading="lazy"></figure>
+          <figure><img src="assets/tkt-drink-menu.jpg" alt="T kitchen T 드링크 메뉴판 — Singha·LEO·Chang 생맥주 100밧" loading="lazy"></figure>
+          <figure><img src="assets/tkt-yakisoba.jpg" alt="T kitchen T 야키소바 메뉴 150밧" loading="lazy"></figure>
+        </div>
+          </div>
         </div>
 
         <dl class="stay-facts pick-facts">
@@ -1030,9 +1051,16 @@
               <button type="button" class="btn ghost pick-copy-btn" data-copy-name="[시라차 현지 추천] LINDA MASSAGE (นวดเพื่อสุขภาพ Linda massage)" data-copy-url="https://maps.app.goo.gl/qiXHt1GRE38o3QyFA" data-label="링크 복사" data-done-label="복사됨!" aria-label="린다 마사지 이름과 구글 지도 링크 복사">링크 복사</button>
             </div>
           </div>
+          <div class="pick-media">
           <figure class="pick-photo">
             <img src="assets/linda-massage.jpg" alt="린다 마사지(LINDA MASSAGE) 1층 리클라이너 좌석 실내" loading="lazy">
           </figure>
+        <div class="pick-gallery" aria-label="추가 사진">
+          <figure class="is-wide"><img src="assets/linda-sign.jpg" alt="LINDA MASSAGE(린다 마사지) 간판 — 타이마사지" loading="lazy"></figure>
+          <figure><img src="assets/linda-lounge.jpg" alt="린다 마사지 소파 라운지와 자격증 액자 벽" loading="lazy"></figure>
+          <figure><img src="assets/linda-sauna.jpg" alt="린다 마사지 3층 원목 허브 스팀 사우나" loading="lazy"></figure>
+        </div>
+          </div>
         </div>
 
         <dl class="stay-facts pick-facts">
