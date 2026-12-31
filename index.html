@@ -304,6 +304,8 @@
   .pick-card{display:flex;flex-direction:column;min-width:0;padding:clamp(18px,1.7vw,24px);border:1px solid var(--line-d);border-radius:12px;background:rgba(255,255,255,.025);transition:border-color .2s ease,background .2s ease}
   .pick-card:hover{border-color:rgba(201,162,75,.55);background:rgba(255,255,255,.04)}
   .pick-card[hidden]{display:none}
+  .pick-card-media{margin:0 0 14px;border-radius:8px;overflow:hidden;aspect-ratio:4/3;background:rgba(255,255,255,.04)}
+  .pick-card-media img{display:block;width:100%;height:100%;object-fit:cover}
   .pick-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
   .pick-card .pick-cat{padding:4px 10px;font-size:11px}
   .pick-rate{font-size:12px;font-weight:600;color:rgba(245,241,230,.55);white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -896,6 +898,7 @@
         <button type="button" class="pick-chip" data-filter="뷔페" aria-pressed="false">뷔페</button>
         <button type="button" class="pick-chip" data-filter="술집" aria-pressed="false">술집</button>
         <button type="button" class="pick-chip" data-filter="야시장" aria-pressed="false">야시장</button>
+        <button type="button" class="pick-chip" data-filter="노점" aria-pressed="false">노점</button>
         <button type="button" class="pick-chip" data-filter="행사" aria-pressed="false">행사</button>
         <button type="button" class="pick-chip" data-filter="마사지" aria-pressed="false">마사지</button>
         <button type="button" class="pick-chip" data-filter="사우나" aria-pressed="false">사우나</button>
@@ -907,7 +910,7 @@
         <button type="button" class="pick-chip" data-filter="관광명소" aria-pressed="false">관광명소</button>
       </div>
 
-      <p class="pick-count" aria-live="polite">전체 29곳</p>
+      <p class="pick-count" aria-live="polite">전체 30곳</p>
 
       <div class="pick-item" data-cats="한식">
         <div class="pick-grid">
@@ -1471,6 +1474,22 @@
           <span>오크우드 호텔에서 도보 11분 (0.8km) · 차량 5분 (1.7km)</span>
         </p>
         <a class="pick-card-link" href="https://maps.google.com/?cid=14298518278218502545" target="_blank" rel="noopener">지도 보기 →</a>
+      </article>
+      <article class="pick-card" data-cats="시장 노점">
+        <figure class="pick-card-media"><img src="assets/mooping-skewers-2026-12-31.webp" alt="시라차 아침시장 무삥 돼지 꼬치구이와 찹쌀밥 접시" width="800" height="626" loading="lazy"></figure>
+        <div class="pick-card-top">
+          <span class="pick-cat">시장 · 노점</span>
+        </div>
+        <h3 class="pick-card-name">시라차 아침시장 무삥
+        <small>หมูบิ้ง · 돼지 꼬치구이</small></h3>
+        <p class="pick-card-desc">대표님이 직접 추천하는 아침 시장 노점. 숯불에 구운 돼지 꼬치구이 한 줄, "무삥 진짜 맛있어."</p>
+        <p class="pick-card-price">꼬치 1개 5밧 · 15개 75밧<span>찹쌀밥 1개 5밧</span></p>
+        <p class="pick-card-meta">
+          <span>110 ศรีราชานคร 3 (Sri Racha Nakhon 3 Rd) · 맞은편 MIX ICE CREAM &amp; TEA 간판</span>
+          <span>영업시간 새벽 04:40부터</span>
+          <span>노점이라 자리가 조금 바뀔 수 있습니다</span>
+        </p>
+        <a class="pick-card-link" href="https://maps.google.com/?cid=14097915516587122468" target="_blank" rel="noopener">지도 보기 →</a>
       </article>
       </div>
 

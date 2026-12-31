@@ -14,3 +14,4 @@
   - 검수 스크린샷: `work/golfrich/gh-pages-qa-safety-2026-12-29/`
 - 2026-12-30 `#local` 확장 — 사장님이 다녀온 시라차 가게 중 가격대가 확인된 23곳을 사진 없는 컴팩트 카드로 추가(전체 27장). 분류 칩 양식·일식·중식·뷔페 4종 추가(19종), 칩별 카드 수 표시. 시라차 40곳 중 17곳은 제외(자택·숙소·골프장·역, 가격 미표시). QA: `work/golfrich/gh-pages-qa-local-40-2026-12-30/`.
 - 2026-12-30 `#local`에 쇼핑몰 2곳 추가 — Central Si Racha(쇼핑몰)·Robinson Sriracha(쇼핑몰·마트), 가격대 기준 예외(쇼핑몰), 영업시간 표시 추가, 전체 29장. QA: `work/golfrich/gh-pages-qa-local-40-2026-12-30/`.
+- 2026-12-31 `#local`에 시라차 아침시장 무삥(หมูบิ้ง) 노점 카드 1장 추가 — 사진 카드(assets/mooping-skewers-2026-12-31.webp, 얼굴 없는 음식 사진), 분류 칩 `노점` 신설(시장·노점), 전체 30곳. QA: `work/golfrich/gh-pages-qa-local-menu-2026-12-31/`.
