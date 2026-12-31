@@ -16,3 +16,4 @@
 - 2026-12-30 `#local`에 쇼핑몰 2곳 추가 — Central Si Racha(쇼핑몰)·Robinson Sriracha(쇼핑몰·마트), 가격대 기준 예외(쇼핑몰), 영업시간 표시 추가, 전체 29장. QA: `work/golfrich/gh-pages-qa-local-40-2026-12-30/`.
 - 2026-12-31 `#local`에 시라차 아침시장 무삥(หมูบิ้ง) 노점 카드 1장 추가 — 사진 카드(assets/mooping-skewers-2026-12-31.webp, 얼굴 없는 음식 사진), 분류 칩 `노점` 신설(시장·노점), 전체 30곳. QA: `work/golfrich/gh-pages-qa-local-menu-2026-12-31/`.
 - 2026-12-31 `#organization`(조직도) 섹션 추가 — 공개용 조직도 `assets/org-chart-2027.png`(1080×1430, `2027-01-01 기준`), 시라차 골프 현장 사진 아래·안심 예약 위. 제목·리드·캡션 + 이미지 탭 시 원본 열기(`크게 보기 →`). QA: `work/golfrich/gh-pages-qa-org-2026-12-31/`.
+- 2026-12-31 통합 앱(`hub/index.html`) 메인(`#panel-golfrich`)에 「계열 · 자회사」 섹션 추가 — 온워드데스크(`https://onwarddesk.netlify.app/`)·bdr. 사업개발연구소(`https://bdr-lab.netlify.app/`) 카드 2장, `공식 채널` 아래·메인 패널 마지막. 탭 바·`manifest.json`·메타 설명은 변경 없음. QA: `work/golfrich/hub-qa-bdr-2026-12-31/`.
