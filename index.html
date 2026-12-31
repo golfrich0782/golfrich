@@ -374,6 +374,20 @@
   #flight-guide .h2 em{font-style:normal;color:var(--gold-ink)}
   .fg-tag{display:inline-flex;align-items:center;margin:18px 0 clamp(22px,2.4vw,32px);padding:6px 14px;border:1px solid var(--line-l);border-radius:999px;font-size:12.5px;font-weight:600;letter-spacing:.02em;color:#6A655B}
 
+  /* ---------- organization (조직도) ---------- */
+  .org-head{display:grid;grid-template-columns:1.1fr .9fr;gap:32px 48px;align-items:end;margin-bottom:clamp(34px,4vw,56px)}
+  .org-head .h2{margin-bottom:0;font-size:clamp(30px,4vw,56px)}
+  .org-head .h2 em{font-style:normal;color:var(--gold-ink)}
+  .org-head .lead{padding-bottom:6px}
+  .org-figure{margin:0 auto;max-width:640px}
+  .org-figure a.org-chart{display:block;border-radius:16px;text-decoration:none}
+  .org-figure a.org-chart:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+  .org-figure img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid rgba(201,162,75,.4);background:#0E182A;box-shadow:0 26px 60px rgba(11,11,13,.22)}
+  .org-figure figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;margin-top:16px;font-size:13px;color:#7C776C;letter-spacing:.02em}
+  .org-figure figcaption::before{content:"";width:16px;height:1px;background:var(--gold-ink);opacity:.8}
+  .org-figure figcaption a{color:var(--gold-ink);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(148,116,42,.45);padding-bottom:2px;transition:color .2s ease,border-color .2s ease}
+  .org-figure figcaption a:hover{color:var(--t-dark);border-color:var(--t-dark)}
+
   /* ---------- package ---------- */
   .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.5vw,32px);margin-top:clamp(38px,4.5vw,60px)}
   .price-card{
@@ -484,7 +498,7 @@
   }
   @media (max-width:900px){
     .hero-bg{object-position:35% 42%}
-    .courses-head,.stay-head,.contact-lead,.safety-head{grid-template-columns:1fr;align-items:start}
+    .courses-head,.stay-head,.contact-lead,.safety-head,.org-head{grid-template-columns:1fr;align-items:start}
     .safety-grid{grid-template-columns:1fr 1fr}
     .s-card,.s-card.wide{grid-column:auto}
     .s-card:last-child:nth-child(odd){grid-column:1/-1}
@@ -618,6 +632,25 @@
           <figcaption>Palm Fairway</figcaption>
         </figure>
       </div>
+    </div>
+  </section>
+
+  <!-- ================= ORGANIZATION (조직도) ================= -->
+  <section class="section light org" id="organization" aria-labelledby="org-title">
+    <div class="wrap">
+      <div class="org-head">
+        <div>
+          <p class="eyebrow">Organization — 조직도 · 2027-01-01 기준</p>
+          <h2 class="h2" id="org-title">㈜골프리치와 계열·자회사,<br><em>이렇게</em> 움직입니다.</h2>
+        </div>
+        <p class="lead">㈜골프리치(본사·골프투어)와 온워드데스크(계열·디지털 템플릿), bdr. 사업개발연구소(자회사·사업 진단·자문)의 조직 현황입니다.</p>
+      </div>
+      <figure class="org-figure">
+        <a class="org-chart" href="assets/org-chart-2027.png" target="_blank" rel="noopener" aria-label="㈜골프리치·자회사 조직도 2027-01-01 기준 — 원본 크기로 보기">
+          <img src="assets/org-chart-2027.png" alt="㈜골프리치·자회사 조직도 2027-01-01 기준" width="1080" height="1430" loading="lazy" decoding="async">
+        </a>
+        <figcaption>㈜골프리치 · 자회사 조직도 (2027-01-01 기준) <a href="assets/org-chart-2027.png" target="_blank" rel="noopener">크게 보기 →</a></figcaption>
+      </figure>
     </div>
   </section>
 
