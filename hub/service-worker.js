@@ -1,5 +1,5 @@
 /* 골프리치 통합 관리 — 오프라인 캐시 서비스 워커 */
-const CACHE_NAME = 'golfrich-hub-v3';
+const CACHE_NAME = 'golfrich-hub-v4';
 const APP_SHELL = [
   './',
   './index.html',
