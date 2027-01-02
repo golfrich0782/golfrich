@@ -22,3 +22,4 @@
 - 2026-12-31 `#organization` 조직도 이미지를 사진판으로 교체 — `assets/org-chart-2027.png`(1080×1520, 대표이사·유진 비서실장·라미란 과장·척도 대리 원형 프로필 사진 반영, 워터마크 제거), `<img>` height 1430→1520. 다른 섹션·허브 변경 없음. QA: `work/golfrich/gh-pages-qa-org-photos-2026-12-31/`.
 - 2027-01-01 `#package` 견적표 금액 표시 — 3박 5일 `784,300원~` · 4박 6일 `1,020,050원~`(4인 기준 · 출발일·인원·시즌에 따라 변동), `.price-grid` 바로 아래에 참고가·변동 안내 한 줄 추가. 다른 섹션 변경 없음. QA: `work/golfrich/gh-pages-qa-package-2027-01-01/package.png`.
 - 2027-01-01 `#package` 중복 옛 안내 문구 1줄 삭제 — 포함/불포함 아래 「※ 4인 기준이며 2인 출발 시 변동될 수 있습니다. 환율·계약 시점에 따라 달라질 수 있습니다.」 제거, 새 참고가·변동 안내 줄(`2027-01-01 기준 4인 1인당 참고가...`)만 유지. 다른 섹션 변경 없음. QA: `work/golfrich/gh-pages-qa-package-note-2027-01-01/`.
+- 2027-01-02 푸터 `관계사 Onward Desk` 링크 교체 — `https://sites.google.com/view/onwarddesk/홈` → `https://onwarddesk.netlify.app`, 라벨 `온워드데스크` (imp_10 보완, 1줄). 허브(`hub/index.html`)의 구 링크는 이번 범위 외로 그대로 둠.
